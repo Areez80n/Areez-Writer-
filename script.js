@@ -19,7 +19,7 @@ function createPoetryCard(item) {
     icon.textContent = "❖";
 
     const heading = document.createElement("h3");
-    heading.textContent = item.title || "Untitled";
+    heading.textContent = item.title || "AREEZ Poetry";
 
     const preview = document.createElement("p");
     preview.textContent = (item.text || "").split("\n")[0];
@@ -51,6 +51,30 @@ function createPoetryCard(item) {
 }
 
 
+// Show latest poetry in featured section
+
+function displayFeaturedPoetry(item) {
+
+    const featured = document.getElementById("featuredPoetry");
+
+    if (!featured || !item) return;
+
+    featured.innerHTML = "";
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.title || "AREEZ Poetry";
+    featured.appendChild(heading);
+
+    const lines = (item.text || "").split("\n");
+
+    lines.forEach(function (line) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = line || "\u00A0";
+        featured.appendChild(paragraph);
+    });
+}
+
+
 // Load poetry from Firebase
 
 async function displayPoetry() {
@@ -58,8 +82,7 @@ async function displayPoetry() {
     const categories = {
         ghazal: document.getElementById("ghazalList"),
         sad: document.getElementById("sadList"),
-        love: document.getElementById("loveList"),
-        general: document.getElementById("poetryList")
+        love: document.getElementById("loveList")
     };
 
     Object.values(categories).forEach(function (container) {
@@ -79,11 +102,20 @@ async function displayPoetry() {
         });
 
         // Latest poetry first
+
         poetry.sort(function (a, b) {
             const dateA = a.createdAt?.seconds || 0;
             const dateB = b.createdAt?.seconds || 0;
             return dateB - dateA;
         });
+
+        // Show latest poetry in middle section
+
+        if (poetry.length > 0) {
+            displayFeaturedPoetry(poetry[0]);
+        }
+
+        // Show poetry in their categories
 
         poetry.forEach(function (item) {
 
@@ -99,9 +131,6 @@ async function displayPoetry() {
             }
             else if (category.includes("love")) {
                 container = categories.love;
-            }
-            else {
-                container = categories.general;
             }
 
             if (container) {
