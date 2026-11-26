@@ -1,0 +1,409 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090806;
+    color: #e9c27a;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    line-height: 2.2;
+}
+
+.header {
+    text-align: center;
+    padding: 35px 15px 20px;
+    background: linear-gradient(180deg, #1b1208, #090806);
+    border-bottom: 2px solid #a77a31;
+}
+
+.logo,
+.footer-logo {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    font-weight: bold;
+    letter-spacing: 10px;
+    color: #e4b65e;
+    text-shadow: 0 0 18px #a8792d;
+}
+
+.tagline {
+    color: #c59b5c;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding: 12px;
+    border-top: 1px solid #6e4b21;
+}
+
+.navbar a {
+    color: #e4c17e;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: white;
+    text-shadow: 0 0 10px gold;
+}
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background:
+        radial-gradient(ellipse, rgba(112,72,22,0.22), transparent 70%),
+        repeating-linear-gradient(45deg, #100c07, #100c07 2px, #151008 3px, #100c07 5px);
+    border-bottom: 1px solid #765020;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 750px;
+    padding: 50px 20px;
+    border: 3px double #b58a46;
+    outline: 1px solid #6f4c23;
+    outline-offset: 8px;
+    background: rgba(0,0,0,0.55);
+}
+
+.gold-small {
+    font-family: Georgia, serif;
+    letter-spacing: 4px;
+    color: #c99c51;
+    font-size: 12px;
+}
+
+.hero h1 {
+    direction: ltr;
+    font-family: Georgia, serif;
+    font-size: clamp(55px, 10vw, 100px);
+    letter-spacing: 12px;
+    color: #e7bd70;
+    text-shadow: 0 0 25px #9a6420;
+    line-height: 1.5;
+}
+
+.hero h2 {
+    font-size: 27px;
+    margin: 10px 0;
+    color: #f0d6a2;
+}
+
+.hero-description {
+    font-size: 16px;
+    color: #c9a875;
+    margin: 15px 0 30px;
+}
+
+.gold-button {
+    display: inline-block;
+    border: 1px solid #d5aa61;
+    background: linear-gradient(135deg, #6d4719, #b58940);
+    color: #fff1d0;
+    padding: 9px 30px;
+    font-family: inherit;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gold-button:hover {
+    background: #e0b96e;
+    color: #160e04;
+    box-shadow: 0 0 20px #9d702c;
+}
+
+section {
+    padding: 75px 7%;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    color: #e9c27a;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.section-title span {
+    color: #a9782e;
+    font-size: 22px;
+}
+
+.main-poetry {
+    max-width: 850px;
+    margin: auto;
+    padding: 50px 25px;
+    text-align: center;
+    border: 8px double #a77a36;
+    outline: 1px solid #62431f;
+    outline-offset: 5px;
+    background:
+        radial-gradient(ellipse, #211708, #0b0906 75%);
+    box-shadow: 0 0 35px rgba(168,119,47,0.15);
+}
+
+.poetry-label {
+    font-family: Georgia, serif;
+    letter-spacing: 4px;
+    color: #a98043;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.featured-poetry p {
+    font-size: 22px;
+    color: #f1d39d;
+    margin: 15px 0;
+    line-height: 2.5;
+}
+
+.ornament {
+    color: #c3964e;
+    margin: 30px 0 10px;
+    letter-spacing: 8px;
+}
+
+.author-name {
+    color: #d4ac6b;
+    font-size: 17px;
+}
+
+.collection-section {
+    background: #100d08;
+}
+
+.dark-section {
+    background: #090806;
+}
+
+.poetry-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.poetry-card {
+    background: linear-gradient(145deg, #21180c, #0d0a06);
+    border: 1px solid #8a622d;
+    padding: 30px 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.poetry-card:hover {
+    transform: translateY(-7px);
+    border-color: #e0b66b;
+    box-shadow: 0 10px 30px rgba(184,137,58,0.12);
+}
+
+.card-icon {
+    color: #d1a65e;
+    font-size: 25px;
+}
+
+.poetry-card h3 {
+    font-size: 20px;
+    color: #e5c27f;
+    margin: 10px 0;
+}
+
+.poetry-card p {
+    color: #c6a875;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.poetry-card button {
+    border: 1px solid #a77a36;
+    background: transparent;
+    color: #e9c27a;
+    padding: 7px 20px;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 10px;
+}
+
+.poetry-card button:hover {
+    background: #a77a36;
+    color: white;
+}
+
+.full-text {
+    display: none;
+    white-space: pre-line;
+    color: #f0d4a1;
+    font-size: 16px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #725027;
+    line-height: 2.8;
+}
+
+.about-box {
+    max-width: 750px;
+    margin: auto;
+    padding: 40px;
+    text-align: center;
+    border: 2px double #a77a36;
+    background: #151008;
+}
+
+.about-box h2 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    letter-spacing: 7px;
+    direction: ltr;
+    color: #e9c27a;
+}
+
+.about-box p {
+    color: #d7bc8a;
+    margin-top: 20px;
+    font-size: 17px;
+}
+
+.admin-section {
+    background: #100d08;
+}
+
+.admin-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid #a77a36;
+    background: #0c0905;
+}
+
+.admin-box h3 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 23px;
+}
+
+.admin-box label {
+    display: block;
+    margin: 15px 0 5px;
+    color: #e2bf7d;
+}
+
+.admin-box input,
+.admin-box select,
+.admin-box textarea {
+    width: 100%;
+    padding: 12px;
+    background: #1b150d;
+    border: 1px solid #745125;
+    color: #f3d49a;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+.admin-box textarea {
+    resize: vertical;
+    line-height: 2.2;
+}
+
+.admin-box .gold-button {
+    margin-top: 20px;
+}
+
+.admin-note {
+    font-size: 12px;
+    color: #a68b61;
+    margin-top: 15px;
+}
+
+.footer {
+    text-align: center;
+    padding: 40px 15px;
+    background: #070604;
+    border-top: 2px solid #86602d;
+    color: #b99a68;
+}
+
+.footer-logo {
+    font-size: 35px;
+}
+
+.footer p {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+@media(max-width: 600px) {
+
+    .logo {
+        font-size: 42px;
+    }
+
+    .navbar {
+        gap: 12px 18px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero-content {
+        padding: 35px 12px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+
+    .section-title h2 {
+        font-size: 19px;
+    }
+
+    .featured-poetry p {
+        font-size: 17px;
+    }
+
+    .main-poetry {
+        padding: 35px 12px;
+        border-width: 5px;
+    }
+
+    .admin-box {
+        padding: 20px 15px;
+    }
+}
