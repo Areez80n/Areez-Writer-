@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AREEZ | Urdu Poetry & Ghazals</title>
+
+    <meta name="description" content="AREEZ - A beautiful collection of Urdu poetry, ghazals, sad poetry and love poetry.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">AREEZ</div>
+    <p class="tagline">لفظوں میں چھپی ہوئی دل کی دنیا</p>
+
+    <nav class="navbar">
+        <a href="#home">Home</a>
+        <a href="#poetry">Poetry</a>
+        <a href="#ghazals">Ghazals</a>
+        <a href="#sad">Sad Poetry</a>
+        <a href="#love">Love Poetry</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="gold-small">WELCOME TO THE WORLD OF WORDS</p>
+
+        <h1>AREEZ</h1>
+
+        <h2>جہاں لفظ دل کی آواز بنتے ہیں</h2>
+
+        <p class="hero-description">
+            اردو شاعری، غزل اور احساسات کی ایک خوبصورت دنیا
+        </p>
+
+        <a href="#poetry" class="gold-button">شاعری پڑھیں</a>
+    </div>
+</section>
+
+<section class="featured-section" id="poetry">
+
+    <div class="section-title">
+        <span>✦</span>
+        <h2>آج کی خوبصورت شاعری</h2>
+        <span>✦</span>
+    </div>
+
+    <div class="main-poetry">
+        <p class="poetry-label">SELECTED POETRY</p>
+
+        <div class="featured-poetry" id="featuredPoetry">
+            <p>
+                کبھی خاموشیوں میں بھی صدا مل جاتی ہے
+            </p>
+            <p>
+                کبھی ہنستی ہوئی آنکھوں میں دعا مل جاتی ہے
+            </p>
+            <p>
+                یہ ضروری تو نہیں ہر درد لفظوں میں کہیں
+            </p>
+            <p>
+                کچھ کہانیاں تو بس دل میں چھپا لی جاتی ہیں
+            </p>
+        </div>
+
+        <div class="ornament">❖ ❖ ❖</div>
+        <p class="author-name">— AREEZ —</p>
+    </div>
+
+</section>
+
+<section class="collection-section" id="ghazals">
+
+    <div class="section-title">
+        <span>✦</span>
+        <h2>اردو غزلیں</h2>
+        <span>✦</span>
+    </div>
+
+    <div class="poetry-grid" id="ghazalList">
+
+        <article class="poetry-card">
+            <span class="card-icon">❖</span>
+            <h3>غزل نمبر 01</h3>
+            <p>کچھ خواب ابھی آنکھوں میں باقی ہیں...</p>
+            <button onclick="showPoetry(this)">مکمل پڑھیں</button>
+            <div class="full-text">
+                کچھ خواب ابھی آنکھوں میں باقی ہیں
+                کچھ لفظ ابھی سانسوں میں باقی ہیں
+                وقت نے چھین لی ہیں بہت سی خوشیاں
+                کچھ یادیں مگر دل میں باقی ہیں
+            </div>
+        </article>
+
+        <article class="poetry-card">
+            <span class="card-icon">❖</span>
+            <h3>غزل نمبر 02</h3>
+            <p>تیری یادوں کا سفر ختم نہیں ہوتا...</p>
+            <button onclick="showPoetry(this)">مکمل پڑھیں</button>
+            <div class="full-text">
+                تیری یادوں کا سفر ختم نہیں ہوتا
+                دل کا کوئی لمحہ اب کم نہیں ہوتا
+                لوگ کہتے ہیں بھلا دو اسے آسانی سے
+                دل سے چاہا ہوا شخص گم نہیں ہوتا
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="collection-section dark-section" id="sad">
+
+    <div class="section-title">
+        <span>✦</span>
+        <h2>اداس شاعری</h2>
+        <span>✦</span>
+    </div>
+
+    <div class="poetry-grid" id="sadList">
+
+        <article class="poetry-card">
+            <span class="card-icon">❖</span>
+            <h3>اداس لمحے</h3>
+            <p>ہم نے ہنس کر بھی کئی درد چھپائے ہیں...</p>
+            <button onclick="showPoetry(this)">مکمل پڑھیں</button>
+            <div class="full-text">
+                ہم نے ہنس کر بھی کئی درد چھپائے ہیں
+                لوگ سمجھتے ہیں کہ ہم مسکرائے ہیں
+                کوئی پوچھے تو بتائیں کیسے حال اپنا
+                ہم نے اپنے ہی آنسوؤں سے خواب سجائے ہیں
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="collection-section" id="love">
+
+    <div class="section-title">
+        <span>✦</span>
+        <h2>محبت بھری شاعری</h2>
+        <span>✦</span>
+    </div>
+
+    <div class="poetry-grid" id="loveList">
+
+        <article class="poetry-card">
+            <span class="card-icon">❖</span>
+            <h3>احساس محبت</h3>
+            <p>تیرا نام آئے تو دل مسکرا دیتا ہے...</p>
+            <button onclick="showPoetry(this)">مکمل پڑھیں</button>
+            <div class="full-text">
+                تیرا نام آئے تو دل مسکرا دیتا ہے
+                ہر اداس لمحہ بھی مہکا دیتا ہے
+                کیسی محبت ہے یہ تیری یاد کی
+                دور رہ کر بھی قریب ہونے کا احساس دلاتا ہے
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <div class="section-title">
+        <span>✦</span>
+        <h2>ہمارے بارے میں</h2>
+        <span>✦</span>
+    </div>
+
+    <div class="about-box">
+        <h2>AREEZ</h2>
+        <p>
+            ARE​EZ اردو شاعری اور غزلوں کی ایک خوبصورت دنیا ہے۔
+            یہاں آپ کو محبت، اداسی، احساسات اور زندگی سے جڑے
+            خوبصورت الفاظ پڑھنے کو ملیں گے۔
+        </p>
+    </div>
+</section>
+
+<section class="admin-section" id="admin">
+    <div class="section-title">
+        <span>✦</span>
+        <h2>شاعری شامل کریں</h2>
+        <span>✦</span>
+    </div>
+
+    <div class="admin-box">
+        <h3>AREEZ Poetry Panel</h3>
+
+        <label>شاعری کا عنوان</label>
+        <input type="text" id="poetryTitle" placeholder="عنوان لکھیں">
+
+        <label>شاعری کی قسم</label>
+        <select id="poetryCategory">
+            <option value="ghazal">غزل</option>
+            <option value="sad">اداس شاعری</option>
+            <option value="love">محبت بھری شاعری</option>
+        </select>
+
+        <label>اپنی شاعری لکھیں</label>
+        <textarea id="poetryText" rows="6" placeholder="یہاں اپنی شاعری لکھیں..."></textarea>
+
+        <button class="gold-button" onclick="addPoetry()">شاعری شامل کریں</button>
+
+        <p class="admin-note">
+            نوٹ: یہ ابتدائی پینل اسی براؤزر میں شاعری محفوظ کرتا ہے۔
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-logo">AREEZ</div>
+    <p>لفظوں کا سفر، احساسات کے نام</p>
+    <p>© 2026 ARE​EZ. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
