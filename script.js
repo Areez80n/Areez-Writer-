@@ -1,31 +1,13 @@
 
-// Open and close complete poetry
+import { db } from "./firebase-config.js";
 
-function showPoetry(button) {
-    const text = button.nextElementSibling;
-
-    if (text.style.display === "block") {
-        text.style.display = "none";
-        button.textContent = "مکمل پڑھیں";
-    } else {
-        text.style.display = "block";
-        button.textContent = "بند کریں";
-    }
-}
+import {
+    collection,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 
-// Save poetry in browser
-
-function getSavedPoetry() {
-    try {
-        return JSON.parse(localStorage.getItem("areezPoetry")) || [];
-    } catch (error) {
-        return [];
-    }
-}
-
-
-// Display a poetry card
+// Create poetry card
 
 function createPoetryCard(item) {
 
@@ -37,17 +19,17 @@ function createPoetryCard(item) {
     icon.textContent = "❖";
 
     const heading = document.createElement("h3");
-    heading.textContent = item.title;
+    heading.textContent = item.title || "Untitled";
 
     const preview = document.createElement("p");
-    preview.textContent = item.text.split("\n")[0];
+    preview.textContent = (item.text || "").split("\n")[0];
 
     const button = document.createElement("button");
     button.textContent = "مکمل پڑھیں";
 
     const fullText = document.createElement("div");
     fullText.className = "full-text";
-    fullText.textContent = item.text;
+    fullText.textContent = item.text || "";
 
     button.addEventListener("click", function () {
         if (fullText.style.display === "block") {
@@ -69,74 +51,76 @@ function createPoetryCard(item) {
 }
 
 
-// Add poetry to website
+// Load poetry from Firebase
 
-function addPoetry() {
-
-    const title = document.getElementById("poetryTitle").value.trim();
-    const category = document.getElementById("poetryCategory").value;
-    const text = document.getElementById("poetryText").value.trim();
-
-    if (!title || !text) {
-        alert("براہ کرم عنوان اور شاعری دونوں لکھیں۔");
-        return;
-    }
-
-    const item = {
-        title: title,
-        category: category,
-        text: text
-    };
-
-    const poetry = getSavedPoetry();
-
-    poetry.push(item);
-
-    try {
-        localStorage.setItem("areezPoetry", JSON.stringify(poetry));
-    } catch (error) {
-        alert("شاعری محفوظ نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔");
-        return;
-    }
-
-    displayPoetry();
-
-    document.getElementById("poetryTitle").value = "";
-    document.getElementById("poetryText").value = "";
-
-    alert("مبارک ہو! آپ کی شاعری ویب سائٹ پر شامل ہو گئی ہے۔");
-}
-
-
-// Show saved poetry
-
-function displayPoetry() {
-
-    const poetry = getSavedPoetry();
+async function displayPoetry() {
 
     const categories = {
         ghazal: document.getElementById("ghazalList"),
         sad: document.getElementById("sadList"),
-        love: document.getElementById("loveList")
+        love: document.getElementById("loveList"),
+        general: document.getElementById("poetryList")
     };
 
     Object.values(categories).forEach(function (container) {
-        container.innerHTML = "";
-    });
-
-    poetry.forEach(function (item) {
-
-        const container = categories[item.category];
-
         if (container) {
-            container.appendChild(createPoetryCard(item));
+            container.innerHTML = "";
         }
-
     });
+
+    try {
+
+        const snapshot = await getDocs(collection(db, "poetry"));
+
+        const poetry = [];
+
+        snapshot.forEach(function (document) {
+            poetry.push(document.data());
+        });
+
+        // Latest poetry first
+        poetry.sort(function (a, b) {
+            const dateA = a.createdAt?.seconds || 0;
+            const dateB = b.createdAt?.seconds || 0;
+            return dateB - dateA;
+        });
+
+        poetry.forEach(function (item) {
+
+            const category = (item.category || "").toLowerCase();
+
+            let container = null;
+
+            if (category.includes("ghazal")) {
+                container = categories.ghazal;
+            }
+            else if (category.includes("sad")) {
+                container = categories.sad;
+            }
+            else if (category.includes("love")) {
+                container = categories.love;
+            }
+            else {
+                container = categories.general;
+            }
+
+            if (container) {
+                container.appendChild(createPoetryCard(item));
+            }
+
+        });
+
+    } catch (error) {
+
+        console.error("Firebase Poetry Error:", error);
+
+        alert("شاعری لوڈ نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔");
+
+    }
 }
 
 
-// Load saved poetry when website opens
+// Load poetry when website opens
 
 document.addEventListener("DOMContentLoaded", function () {
     displayPoetry();
